@@ -1,6 +1,9 @@
 ﻿# Só leitura: mostra o serviço, a versão do MySQL e os usuários com o método antigo de senha.
 # Uso (PowerShell, com a pasta bin do MySQL no PATH): .\verificar-mysql.ps1
 # A senha é pedida pelo próprio cliente mysql. Este script não guarda senha.
+# Se o Windows bloquear o script baixado, leia o conteúdo e libere só este arquivo e só nesta janela:
+#   Unblock-File .\verificar-mysql.ps1
+#   Set-ExecutionPolicy -Scope Process RemoteSigned
 param([string]$Usuario = 'root')
 $ErrorActionPreference = 'Stop'
 

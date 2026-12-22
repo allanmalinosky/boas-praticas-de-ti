@@ -19,11 +19,20 @@ arquivo="$pasta/$banco.dump"
 cd /
 
 echo "1/4 Gerando o backup em $arquivo"
-sudo -u postgres pg_dump -Fc -d "$banco" -f "$arquivo"
+if ! sudo -u postgres pg_dump -Fc -d "$banco" -f "$arquivo"; then
+  sudo rm -rf -- "$pasta"                      # não deixa um arquivo vazio com cara de backup
+  echo "Falhou: pg_dump"; exit 1
+fi
 sudo sha256sum "$arquivo"
 
 echo "2/4 Restaurando no banco de teste $teste"
 sudo -u postgres createdb "$teste"
+# Roda ao sair, mesmo com erro: o banco de teste é uma cópia completa dos dados
+apagar_teste() {
+  echo "4/4 Apagando o banco de teste"
+  sudo -u postgres dropdb "$teste" || echo "Atenção: apague o banco de teste manualmente: $teste"
+}
+trap apagar_teste EXIT
 inicio=$SECONDS
 sudo -u postgres pg_restore -d "$teste" "$arquivo"
 echo "Tempo de restauração: $((SECONDS - inicio)) segundos"
@@ -33,6 +42,6 @@ origem="$(sudo -u postgres psql -d "$banco" -tAc "SELECT count(*) FROM \"$tabela
 copia="$(sudo -u postgres psql -d "$teste" -tAc "SELECT count(*) FROM \"$tabela\"")"
 echo "Origem: $origem linhas | Cópia: $copia linhas"
 
-echo "4/4 Apagando o banco de teste"
-sudo -u postgres dropdb "$teste"
+trap - EXIT
+apagar_teste
 echo "Pronto. O backup ficou em $arquivo: mova para um lugar definitivo, com cópia cifrada fora do servidor."

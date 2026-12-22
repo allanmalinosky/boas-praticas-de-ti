@@ -16,9 +16,22 @@ Manuais e scripts comentados que acompanham os posts de @allanmalinosky.tech no 
 - Teste em homologação, com backup, antes de pensar em produção.
 - Nenhum script pede ou guarda senha, baixa arquivos ou envia dados para fora.
 
+## Se o Windows bloquear o script
+
+O PowerShell pode impedir a execução de scripts baixados da internet. Leia o arquivo e, se concordar com o que ele faz, libere só ele e só na janela aberta:
+
+```powershell
+Unblock-File .\verificar-mysql.ps1
+Set-ExecutionPolicy -Scope Process RemoteSigned
+.\verificar-mysql.ps1
+```
+
+Ao fechar a janela, a regra volta ao que era. Em computador da empresa, a política pode ser definida pela TI: nesse caso, fale com ela.
+
 ## O que foi testado
 
-Os scripts `.sh` e `.sql` foram executados no Ubuntu 24.04, com PostgreSQL 16 e MySQL 8.0 (o verificador do MySQL Shell não foi executado). Os `.ps1`, para Windows, ainda não foram executados.
+- **Linux e SQL:** os scripts `.sh` e `.sql` foram executados no Ubuntu 24.04, com PostgreSQL 16 e MySQL 8.0 (o verificador do MySQL Shell não foi executado). A versão atual de `backup-restaurar-postgresql.sh` também foi executada no Debian, com PostgreSQL 17, inclusive com erros provocados.
+- **Windows:** os dois `.ps1` foram executados no Windows Server 2025, com Windows PowerShell 5.1, PostgreSQL 17.12 e MySQL 8.4.13. O de PostgreSQL também foi testado com erros provocados.
 
 ## Sugestões
 
