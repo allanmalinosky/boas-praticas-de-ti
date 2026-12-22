@@ -1,4 +1,4 @@
-# Manuais de TI passo a passo
+# Boas práticas de TI
 
 Manuais e scripts comentados que acompanham os posts de @allanmalinosky.tech no Instagram e do LinkedIn, sobre tecnologia, segurança e LGPD, para Windows e Linux.
 
