@@ -8,6 +8,9 @@ Manuais e scripts comentados que acompanham os posts de @allanmalinosky.tech no 
 | Do MySQL 8.0 para o 8.4 LTS | [PDF](manuais/mysql-80-para-84.pdf) | [Linux](scripts/verificar-mysql.sh) · [Windows](scripts/verificar-mysql.ps1) (só leitura) |
 | Cópia para homologação sem dados pessoais | [PDF](manuais/lgpd-copia-para-homologacao.pdf) | [SQL, Windows e Linux](scripts/descaracterizar-copia.sql) |
 | Privilégio mínimo no PostgreSQL | [PDF](manuais/privilegio-minimo-postgresql.pdf) | [SQL, Windows e Linux](scripts/privilegio-minimo.sql) |
+| IP na prática: ver, configurar e testar o endereço do computador | [Para ler e imprimir](manuais/ip-na-pratica-folha.pdf) · [Em formato de palestra](manuais/ip-na-pratica-palestra.pdf) | Comandos dentro do PDF |
+
+Fontes da série sobre redes: [bibliografia em PDF](manuais/bibliografia-redes.pdf).
 
 ## Antes de usar um script
 
@@ -32,6 +35,7 @@ Ao fechar a janela, a regra volta ao que era. Em computador da empresa, a polít
 
 - **Linux e SQL:** os scripts `.sh` e `.sql` foram executados no Ubuntu 24.04, com PostgreSQL 16 e MySQL 8.0 (o verificador do MySQL Shell não foi executado). A versão atual de `backup-restaurar-postgresql.sh` também foi executada no Debian, com PostgreSQL 17, inclusive com erros provocados.
 - **Windows:** os dois `.ps1` foram executados no Windows Server 2025, com Windows PowerShell 5.1, PostgreSQL 17.12 e MySQL 8.4.13. O de PostgreSQL também foi testado com erros provocados.
+- **IP na prática:** os comandos que mudam o endereço foram executados em laboratório, no Windows 11, no Debian 13, no CentOS Stream 10 e no Ubuntu Server 26.04. O laboratório não tinha internet: os testes de ping em sites e na internet não foram executados.
 
 ## Sugestões
 
